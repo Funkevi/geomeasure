@@ -65,6 +65,10 @@ A separate double-precision row integration started from the two original archiv
 
 A regression crop was selected after examining the result for low net-to-gross ratio. Rows 80–95 and columns 96–111 had cut 20.6041 m³, fill 20.7073 m³, net 0.1032 m³ and gross 41.3114 m³. This is an arithmetic edge case, not a validation holdout. Empty support was rejected.
 
+### Review areas
+
+tests/area_check.py compared the page's area measurement with GDAL's polygon mask on the saved difference raster. Of 408 outlines, 135 were valid. The 33 without a cell centred exactly on an edge matched GDAL in cell count, cut and fill. The others differed only by such edge cells. An outline around the full window equalled the saved budget. The page and the database gave the same verdict on all 408. The same test covers saving, reopening, a stale save, repeated undo, 14 refused edits and the exported file, and confirms that the saved run is unchanged. These outlines are test shapes, not observed features.
+
 ### Interaction and accessibility
 
 The offscreen desktop and browser modes each passed 14 checks using a real row observation in isolated stores. The right arrow moved the selection from row 210 to 211. Escape dismissed the dialog. History survived reload, an anonymous undo was refused and an identified reversal preserved both revisions. Notes in the browser and SQLite remain separate. Stale-write rejection, five invalid edits, a backup integrity check and restoration were tested directly against the SQLite store. Cancellation stopped the owned calculation. A fresh launch then succeeded. The processing test switched the theme and restored it. All 1,536 exported numeric values for row 210 matched the rasters within 0.000001 m.

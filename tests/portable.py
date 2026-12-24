@@ -14,7 +14,7 @@ def smoke():
     if dest.exists():raise FileExistsError('Retain prior extracted edition. Use a fresh target for a new release.')
     with zipfile.ZipFile(archive) as z:
         entries=z.infolist()
-        if len(entries)!=4912 or len({e.filename.casefold() for e in entries})!=len(entries):raise ValueError('entry count')
+        if len(entries)!=4913 or len({e.filename.casefold() for e in entries})!=len(entries):raise ValueError('entry count')
         if sum(e.file_size for e in entries)>700000000:raise ValueError('expansion')
         for e in entries:
             path=Path(e.filename)
@@ -25,7 +25,7 @@ def smoke():
             out.parent.mkdir(parents=True,exist_ok=True)
             if out.parent.resolve()!=out.parent:raise ValueError('link')
             with z.open(e) as src,out.open('xb') as dst:shutil.copyfileobj(src,dst)
-    print('Extracted 4912 files with CRC checks',flush=True)
+    print('Extracted 4913 files with CRC checks',flush=True)
     exe=dest/'TerraMetricsAI/TerraMetricsAI.exe'
     if sha(exe)!=sha(safe('installed/TerraMetricsAI.exe')):raise ValueError('executable mismatch')
     env=os.environ.copy()

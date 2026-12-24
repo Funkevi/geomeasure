@@ -124,6 +124,12 @@ try {
     if (step.offline !== undefined) await send('Network.emulateNetworkConditions', { offline: step.offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
     if (step.reload) await open()
     if (step.do) await js(step.do)
+    if (step.drag) {
+      const [target, dx, dy] = step.drag
+      const [x, y] = await js(`(()=>{const r=${target}.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`)
+      for (const [type, part] of [['mousePressed', 0], ['mouseMoved', .3], ['mouseMoved', .7], ['mouseMoved', 1], ['mouseReleased', 1]])
+        await send('Input.dispatchMouseEvent', { type, x: x + dx * part, y: y + dy * part, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 })
+    }
     for (const key of step.keys || []) { await press(key); await delay(60) }
     if (step.type) await send('Input.insertText', { text: step.type })
     if (step.expect) { const ok = await until(step.expect, step.tries || 50); report(ok, step.label, ok ? '' : String(await js(step.show || "''").catch(e => e.message))) }

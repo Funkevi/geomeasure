@@ -40,14 +40,17 @@ def launch(path):
     profile.setPersistentCookiesPolicy(QWebEngineProfile.NoPersistentCookies)
     class Page(QWebEnginePage):
         def javaScriptConsoleMessage(self,level,message,line,source):
-            if message=='gm-read' or message.startswith('gm-write '):
+            request,_,body=message.partition(' ')
+            if request in ('gm-read','gm-write','gm-area-read','gm-area-write'):
                 from reviews import review
+                from areas import area
+                change,receive=(area,'receiveArea') if 'area' in request else (review,'receiveNotes')
                 try:
-                    edit=None if message=='gm-read' else json.loads(message[9:])
-                    result=review(path.name.split('-')[0],edit)
+                    edit=json.loads(body) if body else None
+                    result=change(path.name.split('-')[0],edit)
                     result['saved']=bool(edit) and 'error' not in result
-                except Exception:result={'error':'Could not save or load. Check storage and reopen Section notes.'}
-                self.runJavaScript('receiveNotes('+json.dumps(result)+')')
+                except Exception:result={'error':'Could not save or load. Check storage, then close and reopen this window.'}
+                self.runJavaScript(receive+'('+json.dumps(result)+')')
                 return
             if message in ['stratatally-theme-'+m for m in ('Light','Dark','System')]:
                 tmp=safe('runtime/'+uuid.uuid4().hex+'.tmp')
@@ -74,7 +77,8 @@ def launch(path):
     view.resize(1180,930)
     def download(d):
         if d.url().scheme()!='data' or not d.url().toString().startswith('data:text/csv'):return
-        name=('section-' if d.suggestedFileName().startswith('section-') else 'volume-')+uuid.uuid4().hex[:10]+'.csv'
+        kind=d.suggestedFileName().split('-')[0]
+        name=(kind if kind in ('section','area') else 'volume')+'-'+uuid.uuid4().hex[:10]+'.csv'
         dest=safe('runtime/'+name)
         d.setDownloadDirectory(str(dest.parent))
         d.setDownloadFileName(name)
@@ -85,7 +89,7 @@ def launch(path):
     if '--test' in sys.argv:
         out=safe('docs/images')
         out.mkdir(exist_ok=True)
-        steps=iter([('overview',"theme.value='Light';theme.onchange()"),('input','inputs.showModal()'),('analysis','inputs.close();slider.value=210;section();layers.children[1].click()'),('results',"theme.value='Dark';theme.onchange();layers.children[0].click()"),('export','prepareSection();report.showModal()'),('notes','report.close();profileFile.click();showNotes()'),('mobile','notesDialog.close();csv.click()'),('zoom','')])
+        steps=iter([('overview',"theme.value='Light';theme.onchange()"),('input','inputs.showModal()'),('analysis','inputs.close();slider.value=210;section();layers.children[1].click()'),('area','layers.children[0].click();startArea();moveCorner(150,170);areaPanel.scrollIntoView({block:"end"})'),('results',"cancelArea();scrollTo(0,0);theme.value='Dark';theme.onchange();layers.children[0].click()"),('export','prepareSection();report.showModal()'),('notes','report.close();profileFile.click();showNotes()'),('mobile','notesDialog.close();csv.click()'),('zoom','')])
         def advance():
             step=next(steps,None)
             if not step:

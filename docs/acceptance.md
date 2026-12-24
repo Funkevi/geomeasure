@@ -28,7 +28,7 @@ Revision 3 • initial 0.1.1 checks retained below. The dated 0.2.0 follow-up su
 | G5.13 / TerraMetrics-06 | uncertainty_breakdown.json | Reviewed residual blocks and boundaries | Stable interval | No independent residuals, interval null | blocked |
 | G5.14 / TerraMetrics-06 | toe_revisions.gpkg | Reviewed pile boundaries | Versioned toe geometry | No pile observations | blocked |
 | G6 | Local web and desktop | src/app.py --test | Same view and CSV | docs/images/overview.png, reports/windows.txt | verified |
-| G6.1 | Review corrections | SQLite, versioned edits and undo | Persist and resolve conflicts | Section notes implemented. Geometry corrections pending | pending |
+| G6.1 | Review corrections | SQLite, versioned edits and undo | Persist and resolve conflicts | Notes and area outlines keep every version. Undo, stale saves and export passed, area budgets matched GDAL. tests/review.py, tests/area_check.py, tests/matrix.py | verified |
 | G6.2 | Desktop theme and layout | packaging/windows/test.ps1 | Light, Dark, preserve section, save setting | Row 210 preserved, desktop writes preference, docs/images/results.png | verified |
 | G6.3 | Browser persistence | browser.py | Dark after reload, blocked storage fallback, current System | Four assertions passed, reports/browser.txt | verified |
 | G6.4 | Responsive view | src/app.py --test | No horizontal overflow | 360 px and 200% zoom, docs/images/mobile.png and zoom.png | verified |

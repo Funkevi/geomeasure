@@ -18,27 +18,36 @@ apply(mode);os.addEventListener('change',()=>{if(mode==='System')apply(mode)})
 :root[data-theme=Dark]{--bg:#071A33;--surface:#102B50;--text:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#90C5FF;--ctrl:#193E69;--accent:#FF973D;--on:#071A33;--pick:#FFFFFF;--onpick:#071A33;--warning:#193E69;--err:#FFAB67;--cut:#FF973D;--fill:#90C5FF;--axis:#BCD7FF;--tip:#071A33;color-scheme:dark}
 body{background:var(--bg);color:var(--text)}header{padding:12px 4%}header b{display:flex;align-items:center;gap:10px}header label{display:flex;align-items:center;gap:9px}
 button,a,select{min-height:44px;display:inline-flex;align-items:center;background:var(--ctrl);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;font:600 14px 'Segoe UI'}
-a,.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--onpick)}section,aside,dialog{background:var(--surface);color:var(--text);border-color:var(--edge)}aside .line{border-color:var(--edge)}small,footer{color:var(--muted)}.warn{background:var(--warning);color:var(--err)}#north{background:var(--tip);color:white}#frame{background:var(--map);cursor:crosshair}#key{border:1px solid var(--axis)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}input{height:32px;accent-color:var(--accent)}.line b{font-variant-numeric:tabular-nums}#dates{font-weight:600}#plot{border-bottom:1px solid var(--axis)}@media(max-width:620px){header small{display:none}header{gap:8px}article{margin-top:10px}section,aside{padding:13px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{justify-content:center}h1{font-size:25px}body{overflow-wrap:anywhere}#legend{font-size:12px}header b{width:100%;font-size:19px}}
+a,.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--onpick)}section,aside,dialog{background:var(--surface);color:var(--text);border-color:var(--edge)}aside .line{border-color:var(--edge)}small,footer{color:var(--muted)}.warn{background:var(--warning);color:var(--err)}#north{background:var(--tip);color:white}#frame{background:var(--map);cursor:crosshair;user-select:none}#key{border:1px solid var(--axis)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}input{height:32px;accent-color:var(--accent)}.line b{font-variant-numeric:tabular-nums}#dates{font-weight:600}#plot{border-bottom:1px solid var(--axis)}@media(max-width:620px){header small{display:none}header{gap:8px}article{margin-top:10px}section,aside{padding:13px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{justify-content:center}h1{font-size:25px}body{overflow-wrap:anywhere}#legend{font-size:12px}header b{width:100%;font-size:19px}}
 :is(button,a):hover{outline:2px solid var(--focus);outline-offset:2px}
 #slider{height:44px;margin:0}#notice:empty{display:none}
-textarea,#author{display:block;font:inherit;padding:10px;border-radius:7px;margin:6px 0 12px;background:var(--bg);color:var(--text);width:100%;border:1px solid var(--edge)}
+textarea,#author,#areaAuthor{display:block;font:inherit;padding:10px;border-radius:7px;margin:6px 0 12px;background:var(--bg);color:var(--text);width:100%;border:1px solid var(--edge)}
 #historyList{max-height:170px;overflow:auto;overflow-wrap:anywhere}
-#notesDialog{width:min(520px,96%)}button:disabled{opacity:.65;cursor:default}
+#notesDialog,#areaDialog{width:min(520px,96%)}button:disabled{opacity:.65;cursor:default}
 #key{height:12px}#north{border:1px solid white}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 *{scrollbar-color:var(--fill) var(--bg)}
 ::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--fill);border:3px solid var(--bg);border-radius:8px}
 #slider{appearance:none;background:transparent}#slider::-webkit-slider-runnable-track{height:6px;background:var(--axis);border-radius:4px}
 #slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;background:var(--accent);border:2px solid var(--surface);border-radius:50%;margin-top:-7px}
-#historyList{max-height:160px;overflow:auto}
+#historyList,#areaHistory{max-height:160px;overflow:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#outline polygon{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#outline polygon:first-child{stroke:#071A33;stroke-width:6}#outline polygon:last-child{stroke:#FFFFFF;stroke-width:2.5}
+#frame .corner{position:absolute;width:30px;height:30px;min-height:0;margin:-15px 0 0 -15px;padding:0;background:none;border:0;border-radius:50%;justify-content:center;touch-action:none;cursor:grab}
+#frame .corner::before{content:'';width:15px;height:15px;border-radius:50%;background:#FFFFFF;border:3px solid #071A33}#frame .corner[aria-pressed=true]::before{background:#FF973D}
+#frame .corner:focus-visible{outline:3px solid #FFFFFF;outline-offset:0;box-shadow:0 0 0 6px #071A33}
+#areaPanel{border-top:1px solid var(--edge);margin-top:14px;padding-top:14px}#areaPanel .line{justify-content:flex-start}
 header{background:#1458C8;color:#FFFFFF;border-bottom:4px solid #FF973D}header :is(small,label,span,strong,b){color:#FFFFFF}header :is(button,select){background:#FFFFFF;color:#09254A;border-color:#FFFFFF}header :is(button,select):hover{background:#E2EEFF;color:#09254A;outline:none}header :is(button,select):focus-visible{outline:3px solid #FFFFFF!important;outline-offset:3px}
 aside{color-scheme:dark;--surface:#09254A;--text:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#90C5FF;--ctrl:#102B50;--accent:#FF973D;--on:#071A33;--pick:#FFFFFF;--onpick:#071A33;--warning:#102B50;--err:#FFAB67;--cut:#FF973D;--fill:#90C5FF;--axis:#BCD7FF}
 .warn{border-left:5px solid #FF973D}
 </style>
 <header><b><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M1 12 13 3 22 10 32 6V12L22 16 13 9 1 18" fill="#90C5FF"/><path d="M1 21 13 12 22 19 32 15V21L22 25 13 18 1 27" fill="#FFAB67"/></svg> GeoMeasure</b><small>Survey review &nbsp; / &nbsp; Local pilot</small><label>Theme <select id=theme><option>System</option><option>Light</option><option>Dark</option></select></label><span id=notice role=status></span><button onclick="help.showModal()">Help</button></header>
 <main><div class=line><div><small>SR 530 &nbsp; / &nbsp; Oso, Washington</small><h1>Surface change</h1><span id=dates></span></div><nav><button onclick="showNotes()">Section notes</button><button onclick="inputs.showModal()">Survey details ↗</button></nav></div>
-<article><section><nav id=layers></nav><div id=frame><img id=map alt="Oso survey raster, north up"><span id=north>↑ N</span><div id=row></div></div>
+<article><section><nav id=layers></nav><div id=frame><img id=map draggable=false alt="Oso survey raster, north up"><span id=north>↑ N</span><div id=row></div><svg id=outline viewBox="0 0 512 512" preserveAspectRatio=none aria-hidden=true><polygon/><polygon/></svg><div id=corners role=group aria-label="Area corners"></div></div>
 <div id=key></div><div class=line id=legend></div><footer>256 m across · EPSG:26910 · Navy indicates missing data</footer>
+<div id=areaPanel><h2>Review area</h2><p id=areaText></p><div class=line id=areaIdle><button id=areaEdit onclick="startArea()">Mark area</button><button onclick="showAreaDialog()">Area history</button></div>
+<div id=areaTools hidden><p>Drag a corner, or choose one and click its new place. Arrow keys move it 0.5 m, with Shift 5 m.</p><div class=line><button id=addCorner onclick="splitEdge()">Add corner</button><button id=removeCorner onclick="dropCorner()">Remove corner</button><button class=primary id=reviewArea onclick="showAreaDialog()">Review and save</button><button onclick="cancelArea()">Cancel</button></div></div></div>
 </section><aside><small>01 &nbsp; / &nbsp; Raw volume budget</small><div id=values></div><p id=quality></p>
 <p class=warn>Review required. No registration correction applied. Water and vegetation are unmasked. No independent uncertainty interval. Post-event change only.</p>
 <h2>02 &nbsp; / &nbsp; East–west section</h2><div id=sectionText></div><canvas width=720 height=210 id=plot></canvas>
@@ -50,12 +59,18 @@ aside{color-scheme:dark;--surface:#09254A;--text:#FFFFFF;--muted:#BCD7FF;--edge:
 <label>Observation<textarea id=note maxlength=600 rows=3></textarea></label>
 <div class=line><button class=primary onclick="writeNote('save')">Save note</button><button id=revert onclick="writeNote('undo')">Undo last</button><button onclick="notesDialog.close()">Close</button></div>
 <p id=noteStatus role=status></p><div id=historyList></div></dialog>
+<dialog id=areaDialog aria-labelledby=areaTitle><h2 id=areaTitle>Review area</h2>
+<p id=areaSummary></p><p>This outline is a reviewer's choice, not a surveyed boundary. The full result and the survey files stay the same.</p>
+<label>Reviewer<input id=areaAuthor maxlength=60 autocomplete=off></label>
+<label>Reason<textarea id=areaReason maxlength=600 rows=3></textarea></label>
+<div class=line><button class=primary id=saveArea onclick="writeArea('save')">Save area</button><button id=undoArea onclick="writeArea('undo')">Undo last</button><button onclick="areaDialog.close()">Close</button></div>
+<p id=areaStatus role=status></p><div id=areaHistory></div></dialog>
 <dialog id=inputs><h2>Survey details</h2><p id=metadata></p><p>Both surveys are visible surfaces from aerial photography. Elevations use metres above NAVD88 (GEOID12A). Horizontal coordinates use NAD83 / UTM zone 10N.</p><p>July 1 failed the elevation scale check. November 10 lacks an explicit vertical datum.</p><button onclick="inputs.close()">Close</button></dialog>
-<dialog id=report><h2>Export report</h2><p id=review></p><p>Raw estimates only. Retain the survey ID with the CSV. The saved run also contains GeoTIFFs and a section at row 256.</p><a id=csv download="volume_budget.csv">Save CSV</a> <a id=profileFile download="section.csv">Save section</a> <button onclick="report.close()">Close</button></dialog>
-<dialog id=help><h2>GeoMeasure help</h2><p>This Oso sample requires the verified USGS ZIPs in data/raw. Missing or incompatible elevations block measurement. Restore the original archives and rerun the pilot. Section notes stores observations locally without changing survey values. Undo last records a reversal. Open Survey details to check the dates and vertical reference. Switch layers to compare the surfaces. Move the slider to inspect a section, then use Export report for the raw budget. Fill minus cut gives net change.</p><p>See docs/HOW_TO_USE.md for the offline workflow. No stockpile, mass or original slide volume is available.</p><button onclick="help.close()">Close</button></dialog>
+<dialog id=report><h2>Export report</h2><p id=review></p><p>Raw estimates only. Retain the survey ID with the CSV. The saved run also contains GeoTIFFs and a section at row 256.</p><a id=csv download="volume_budget.csv">Save CSV</a> <a id=profileFile download="section.csv">Save section</a> <a id=areaFile download="area.csv" hidden>Save area file</a> <button onclick="report.close()">Close</button></dialog>
+<dialog id=help><h2>GeoMeasure help</h2><p>This Oso sample requires the verified USGS ZIPs in data/raw. Missing or incompatible elevations block measurement. Restore the original archives and rerun the pilot. Section notes stores observations locally without changing survey values. Undo last records a reversal. Mark area measures part of the map and keeps every version of the outline. Open Survey details to check the dates and vertical reference. Switch layers to compare the surfaces. Move the slider to inspect a section, then use Export report for the raw budget. Fill minus cut gives net change.</p><p>See docs/HOW_TO_USE.md for the offline workflow. No stockpile, mass or original slide volume is available.</p><button onclick="help.close()">Close</button></dialog>
 <script>
 theme.value=mode;theme.onchange=()=>{apply(theme.value,true);section()};os.addEventListener('change',()=>section())
-frame.onclick=e=>{slider.value=Math.min(511,Math.floor((e.clientY-frame.getBoundingClientRect().top)*512/frame.clientHeight));section()}
+frame.onclick=e=>{if(draft){moveCorner(...cellAt(e));return}slider.value=Math.min(511,Math.floor((e.clientY-frame.getBoundingClientRect().top)*512/frame.clientHeight));section()}
 const data=PAYLOAD,s=data.summary,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
 dates.textContent=s.dates.join('   →   ')+'   ·   0.5 m grid · NAVD88 matched · metres'
 metadata.textContent=dates.textContent+' · USGS SR 530'
@@ -123,9 +138,134 @@ function prepareSection(){
         text.push([s.id,r,585528+.5*i+.25,5348307-.5*r-.25,a,b,a===null||b===null?'':b-a].join(','))
     }
     profileFile.href='data:text/csv;charset=utf-8,'+encodeURIComponent(text.join('\n')+'\n')
-    profileFile.download='section-'+r+'.csv'
+    profileFile.download='section-'+r+'.csv';prepareArea()
     review.textContent=dates.textContent+' | Net '+fmt(s.net_m3)+' m³ | '+quality.textContent+' | Selected row '+r
 }
-slider.oninput=section;section();window.ready=true
+// Review area. Corners are whole grid lines counted from the north-west, 0 to 512, half a metre apart.
+const areaKey='geomeasure.area.'+s.id
+let areaRows=[],savedArea=[],draft=null,corner=0,areaBusy=false
+const activeSaves=rows=>{const kept=[];for(const x of [...rows].reverse())x.action==='undo'?kept.pop():kept.push(x);return kept}
+const side=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))
+const between=(a,b,c)=>Math.min(a[0],b[0])<=c[0]&&c[0]<=Math.max(a[0],b[0])&&Math.min(a[1],b[1])<=c[1]&&c[1]<=Math.max(a[1],b[1])
+function crossesItself(p){
+    const n=p.length
+    for(let i=0;i<n;i++){
+        const a=p[i],b=p[(i+1)%n],c=p[(i+2)%n]
+        if((a[0]===b[0]&&a[1]===b[1])||(!side(a,b,c)&&(a[0]-b[0])*(c[0]-b[0])+(a[1]-b[1])*(c[1]-b[1])>0))return true
+        for(let j=i+2;j<n;j++){
+            if(i===0&&j===n-1)continue
+            const d=p[j],e=p[(j+1)%n],t=[side(a,b,d),side(a,b,e),side(d,e,a),side(d,e,b)]
+            if((t[0]!==t[1]&&t[2]!==t[3])||(!t[0]&&between(a,b,d))||(!t[1]&&between(a,b,e))||(!t[2]&&between(d,e,a))||(!t[3]&&between(d,e,b)))return true
+        }
+    }
+    return false
+}
+function measure(p){
+    // A cell counts when its centre is inside. Change is rounded to 32 bits like the saved difference raster.
+    let valid=0,missing=0,cut=0,fill=0
+    const rows=p.map(x=>x[1])
+    for(let r=Math.min(...rows);r<Math.max(...rows);r++){
+        const y=r+.5,x=[]
+        p.forEach((a,i)=>{const b=p[(i+1)%p.length];if(a[1]>y!==b[1]>y)x.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))})
+        x.sort((a,b)=>a-b)
+        for(let k=0;k<x.length;k+=2)for(let c=Math.ceil(x[k]-.5);c+.5<x[k+1];c++){
+            const a=data.lines[0][r][c],b=data.lines[1][r][c]
+            if(a===null||b===null){missing++;continue}
+            const d=Math.fround(b-a);valid++;if(d<0)cut-=d*.25;else fill+=d*.25
+        }
+    }
+    return {valid,area:valid*.25,missing:missing*.25,cut,fill,net:fill-cut,gross:fill+cut}
+}
+const signed=n=>(n>0?'+':'')+fmt(n)
+const describe=m=>fmt(m.area)+' m² · Cut '+fmt(m.cut)+' m³ · Fill '+fmt(m.fill)+' m³ · Net '+signed(m.net)+' m³'+(m.missing?' · '+fmt(m.missing)+' m² without data':'')
+const cellAt=e=>{const box=frame.getBoundingClientRect();return [(e.clientX-box.left)*512/box.width,(e.clientY-box.top)*512/box.height]}
+function makeCorner(){
+    const b=document.createElement('button'),at=()=>[...corners.children].indexOf(b)
+    let grab=[0,0]
+    b.className='corner'
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);corner=at();const p=cellAt(e);grab=draft[corner].map((v,i)=>v-p[i]);showArea()}
+    b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId)){const p=cellAt(e);corner=at();moveCorner(p[0]+grab[0],p[1]+grab[1])}}
+    b.onclick=e=>e.stopPropagation()
+    b.onfocus=()=>{corner=at();showArea()}
+    b.onkeydown=e=>{
+        const n=e.shiftKey?10:1,go={ArrowLeft:[-n,0],ArrowRight:[n,0],ArrowUp:[0,-n],ArrowDown:[0,n]}[e.key]
+        if(go){e.preventDefault();moveCorner(draft[corner][0]+go[0],draft[corner][1]+go[1])}
+        else if(e.key==='Delete'&&draft.length>3){e.preventDefault();dropCorner()}
+    }
+    return b
+}
+function showArea(){
+    const p=draft||savedArea,crossed=crossesItself(p),count=draft?draft.length:0
+    for(const shape of outline.children)shape.setAttribute('points',p.map(x=>x.join()).join(' '))
+    while(corners.children.length>count)corners.lastChild.remove()
+    while(corners.children.length<count)corners.append(makeCorner());
+    [...corners.children].forEach((b,i)=>{
+        const [x,y]=draft[i]
+        b.style.left=x/5.12+'%';b.style.top=y/5.12+'%';b.setAttribute('aria-pressed',i===corner)
+        b.setAttribute('aria-label','Corner '+(i+1)+' of '+count+', '+x/2+' m east and '+y/2+' m south')
+    })
+    areaIdle.hidden=!!draft;areaTools.hidden=!draft
+    addCorner.disabled=count>=40;removeCorner.disabled=count<4;reviewArea.disabled=crossed
+    areaEdit.textContent=savedArea.length?'Edit area':'Mark area'
+    areaText.textContent=crossed?'The outline crosses itself. Move a corner before saving.':p.length?describe(measure(p)):'Outline part of the map to measure it on its own. The full result stays the same.'
+}
+function moveCorner(x,y){draft[corner]=[x,y].map(v=>Math.max(0,Math.min(512,Math.round(v))));showArea()}
+function startArea(){draft=savedArea.length?savedArea.map(p=>[...p]):[[192,192],[320,192],[320,320],[192,320]];corner=0;showArea();corners.children[0].focus({preventScroll:true})}
+function cancelArea(){draft=null;showArea();areaEdit.focus({preventScroll:true})}
+function splitEdge(){const a=draft[corner],b=draft[(corner+1)%draft.length];draft.splice(++corner,0,a.map((v,i)=>Math.round((v+b[i])/2)));showArea();corners.children[corner].focus({preventScroll:true})}
+function dropCorner(){draft.splice(corner,1);corner=Math.min(corner,draft.length-1);const at=corner;showArea();corners.children[at].focus({preventScroll:true})}
+function showAreaDialog(){
+    areaDialog.showModal()
+    areaSummary.textContent=draft?describe(measure(draft)):savedArea.length?describe(measure(savedArea)):'No area saved.'
+    if(!areaAuthor.value)areaAuthor.value=author.value
+    readArea()
+}
+function readArea(){
+    if(window.desktopMode)console.info('gm-area-read')
+    else try{receiveArea({rows:JSON.parse(localStorage.getItem(areaKey)||'[]')})}catch{areaStatus.textContent='Storage unavailable. This outline lasts until you close the page.'}
+}
+function receiveArea(result){
+    areaBusy=false
+    areaStatus.textContent=result.error||(result.saved?'Saved. Earlier versions are kept.':'Latest versions first. Undo keeps the earlier entry.')
+    if(!result.rows)return
+    areaRows=result.rows
+    const kept=activeSaves(areaRows)
+    savedArea=kept.at(-1)?.points||[]
+    if(result.saved){draft=null;areaReason.value='';areaSummary.textContent=savedArea.length?describe(measure(savedArea)):'No area saved.'}
+    saveArea.disabled=!draft;undoArea.disabled=!!draft||!kept.length
+    areaHistory.replaceChildren(...areaRows.slice(0,50).map(x=>{
+        const p=document.createElement('p')
+        p.textContent='#'+x.rev+' | '+(x.points.length?x.points.length+' corners | '+describe(measure(x.points)):'No area')+' | '+x.author+' | '+x.stamp+' UTC | '+x.reason
+        return p
+    }))
+    showArea()
+}
+async function writeArea(action){
+    if(areaBusy)return
+    const edit={rev:areaRows[0]?.rev||0,points:action==='save'?draft:[],author:areaAuthor.value.trim(),reason:areaReason.value.trim(),action}
+    if(!edit.author||(!edit.reason&&action==='save')){areaStatus.textContent=action==='save'?'Enter a reviewer and a reason before saving.':'Enter a reviewer before undoing.';return}
+    areaBusy=true
+    if(window.desktopMode){if(action==='undo')edit.reason='Undo';console.info('gm-area-write '+JSON.stringify(edit));return}
+    try{
+        await navigator.locks.request(areaKey,()=>{
+            const list=JSON.parse(localStorage.getItem(areaKey)||'[]')
+            if((list[0]?.rev||0)!==edit.rev){receiveArea({rows:list,error:'Newer revision found. Your outline is still here. Check the history, then save again.'});return}
+            if(action==='undo'){const kept=activeSaves(list);edit.reason='Undo revision '+kept.pop().rev;edit.points=kept.at(-1)?.points||[]}
+            edit.stamp=new Date().toISOString().slice(0,19);edit.rev++;list.unshift(edit)
+            localStorage.setItem(areaKey,JSON.stringify(list));receiveArea({rows:list,saved:true})
+        })
+    }catch{receiveArea({error:'Could not save. Your outline is still here until you close the page.'})}
+}
+function prepareArea(){
+    areaFile.hidden=!savedArea.length
+    if(!savedArea.length)return
+    const m=measure(savedArea),x=activeSaves(areaRows).at(-1)
+    const ring=[...savedArea,savedArea[0]].map(p=>(585528+.5*p[0])+' '+(5348307-.5*p[1])).join(', ')
+    // A leading apostrophe stops spreadsheets from running typed text as a formula.
+    const cell=v=>'"'+String(v).replace(/^(?=[=+@-])/,"'").replaceAll('"','""')+'"'
+    areaFile.href='data:text/csv;charset=utf-8,'+encodeURIComponent('survey_pair_id,status,area_revision,reviewer,reason,saved_utc,cell_m2,valid_cells,valid_area_m2,excluded_area_m2,cut_m3,fill_m3,net_m3,gross_m3,outline_epsg26910\n'+[s.id,'reviewer outline on raw visible surfaces',x.rev,cell(x.author),cell(x.reason),x.stamp,.25,m.valid,m.area,m.missing,m.cut,m.fill,m.net,m.gross,'"POLYGON (('+ring+'))"'].join(',')+'\n')
+    areaFile.download='area-'+x.rev+'.csv'
+}
+slider.oninput=section;section();showArea();readArea();window.ready=true
 </script></html>
 

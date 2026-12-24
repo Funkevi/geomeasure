@@ -2,13 +2,15 @@
 
 | File in dist/windows | SHA-256 |
 |---|---|
-| TerraMetricsAI/TerraMetricsAI.exe | DC6E5641A38D9D8F205D6B17EA822339CFF6B29CE39EFF9E11010A8775B036E5 |
-| TerraMetricsAI-Setup-x64.exe | D67DA477DC2889456F87C872CFA5E74A94AF242626F72010F21AC8CB77FB41E4 |
-| GeoMeasure-0.2.1-portable.zip | 6665A40E2F59BCF38B36C68CCD8BB3161855465F857C0773E222179BD4E5255F |
+| TerraMetricsAI/TerraMetricsAI.exe | 1C3CBBF844E90770C090F5A4AEA342C1863DF028DD9E271B36ADE733458BF746 |
+| TerraMetricsAI-Setup-x64.exe | ABD7DE576250840CA794853CFBC764A406BAD4FF2BF08AEF0B525F310356B5D3 |
+| GeoMeasure-0.2.1-portable.zip | F3F0584BFCA12725E4B330BFCAF52CF76AC765E795A623882B7D12CF78A5AA6E |
 
 Unsigned local build of 2026-12-25. On this computer setup filled an empty folder, refused an occupied one, and removing the program kept every run, review and setting. Going back to 0.2.0 and forward again worked. tests/lifecycle.py repeats these checks. A clean Windows account, signing and redistribution review are still open.
 
 The build scripts run in the PowerShell included with Windows. The interface keeps its blue, orange and white colours with new roles: blue header, white page, navy side panel and orange actions. An open window now follows a live Windows light or dark change.
+
+Reviewers can mark part of the map, correct its corners and measure it on its own. Every version stays in `runtime/areas.sqlite`, which 0.2.0 ignores.
 
 ## Previous release notes
 

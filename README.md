@@ -15,8 +15,9 @@ There is no public download. In PowerShell, from the prepared project folder, ru
 1. From the prepared project, open `installed\TerraMetricsAI.exe`. For the portable edition, open `dist\windows\TerraMetricsAI\TerraMetricsAI.exe`. The Windows filenames retain the internal TerraMetricsAI identifier.
 2. Choose **Survey details**. Verify November 1 → December 1, 2014, metres and NAVD88. These are two post-event visible surfaces from the [USGS SR 530 release](https://doi.org/10.5066/F7T72FPK).
 3. Switch between **Earlier**, **Later**, **Coverage** and **Change**. Click the map or move the section slider. Orange shows lower elevations and blue shows higher elevations.
-4. Select **Section notes**, enter a reviewer and an observation, then choose **Save note**. Reopen to check the history. **Undo last** records a reversal. Changes to notes never change the calculation.
-5. Choose **Export report** → **Save CSV**. The desktop saves a copy under `runtime`. Choose **Save section** for the selected row. Use **Theme** to choose Light, Dark or System.
+4. Select **Section notes**, enter a reviewer and an observation, then choose **Save note**. Reopen to check the history. **Undo last** records a reversal. Notes never change the calculation.
+5. Choose **Mark area** to outline part of the map and see its own cut, fill and net. **Review and save** keeps every version. The full result stays the same.
+6. Choose **Export report** → **Save CSV**. The desktop saves a copy under `runtime`. Choose **Save section** for the selected row. Use **Theme** to choose Light, Dark or System.
 
 ![GeoMeasure in Dark mode with a selected east–west section](docs/images/results.png)
 

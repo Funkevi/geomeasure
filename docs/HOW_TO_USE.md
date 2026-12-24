@@ -33,7 +33,15 @@ To reverse the latest save, open **Section notes**, enter the reviewer again and
 
 ![Section notes showing reviewer and observation fields](images/notes.png)
 
-**6 · Save and reopen.** Choose **Export report** then **Save CSV**. Desktop copies use unique `runtime/volume-*.csv` names. The browser uses its configured download destination. The original run retains the GeoTIFFs, budget, provenance, checksums and a fixed row 256 CSV. Moving the viewer slider does not change that saved section. Reopen the EXE or saved HTML to review the same observations. Choose **Save section** to save the selected row as a separate CSV. Desktop section exports use `runtime/section-*.csv`. Geometry editing is unavailable.
+**6 · Measure part of the map.** Choose **Mark area** under the map. Drag a corner, or choose one and click its new place. With the keyboard, Tab to a corner and press the arrow keys to move it 0.5 m, or hold Shift for 5 m. **Add corner** splits the side after the chosen corner. The area, cut, fill and net update as you move.
+
+![GeoMeasure with a marked area on the change map and its own cut, fill and net](images/area.png)
+
+Choose **Review and save**, enter a reviewer and a reason, then select **Save area**. An outline that crosses itself cannot be saved. To correct it later choose **Edit area** and save again. **Area history** lists every version. **Undo last** goes back one version and records the reversal. If another window saved first, your outline stays open so you can read the history and save again.
+
+The outline is a reviewer's choice, not a surveyed boundary. The full budget, survey files and saved run stay the same. A cell counts when its centre is inside. The desktop stores areas in `runtime/areas.sqlite` and the browser keeps its own copy.
+
+**7 · Save and reopen.** Choose **Export report** then **Save CSV**. Desktop copies use unique `runtime/volume-*.csv` names. The browser uses its configured download destination. The original run retains the GeoTIFFs, budget, provenance, checksums and a fixed row 256 CSV. Moving the viewer slider does not change that saved section. Reopen the EXE or saved HTML to review the same observations. Choose **Save section** to save the selected row as a separate CSV. Desktop section exports use `runtime/section-*.csv`. With a saved area, **Save area file** writes `runtime/area-*.csv` with the budget, reviewer, reason and outline in EPSG:26910.
 
 ![Export report dialog with the net change, valid area and CSV control](images/export.png)
 
