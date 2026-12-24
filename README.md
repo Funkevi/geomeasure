@@ -9,7 +9,23 @@ Compare two elevation surveys to see where the ground surface rose or fell, and 
 > [!NOTE]
 > This is a research preview. The repository holds the source code, tests and documentation. There is no app download yet. The volumes are raw estimates, not a certified earthwork quantity.
 
-[Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+[Demo](#demo) · [Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+
+## Demo
+
+[![Play the GeoMeasure demo video](demo/poster.jpg)](demo/geomeasure-demo.mp4)
+
+**[Watch the video](demo/geomeasure-demo.mp4)** (5:00, no sound) or see [all 17 screenshots](demo/README.md).
+
+| Place | Data | Cut | Fill | Net |
+|---|---|---:|---:|---:|
+| Oso, Washington | USGS aerial surveys, November and December 2014. The app's own site | 39,050 m³ | 17,568 m³ | −21,482 m³ |
+| Nauset Light Beach, Massachusetts | USGS drone surveys, 14 and 20 September 2023, around Hurricane Lee | 3,189 m³ | 459 m³ | −2,731 m³ |
+| Whiskeytown Lake, California | USGS aerial surveys, December 2018 and June 2019 | 114,529 m³ | 2,340 m³ | −112,189 m³ |
+
+The surveys show visible surfaces, so trees and cars count as ground. At Whiskeytown most of the loss is a stand of trees that was gone by June.
+
+The app is built for one fixed sample. The other places ran in separate copies with the sample settings changed and the calculations left as they are.
 
 ## Features
 
@@ -159,6 +175,7 @@ Setup on a second computer has not been tested yet. The browser file contains th
 ## Project layout
 
 ```text
+demo/        video and screenshots from runs on three datasets
 docs/        guide, architecture, validation, checklist, screenshots
 packaging/   Windows launcher and installer source
 scripts/     setup and download commands
@@ -190,6 +207,6 @@ Folder and program names keep the project's original name, TerraMetrics-AI.
 
 ## Credits
 
-Elevation surveys: U.S. Geological Survey, [State Route 530 data release](https://doi.org/10.5066/F7T72FPK). The maps in the screenshots are drawn from these surveys by GeoMeasure. USGS has not reviewed or endorsed this app.
+Elevation surveys: U.S. Geological Survey, [State Route 530](https://doi.org/10.5066/F7T72FPK), [Nauset Light Beach](https://doi.org/10.5066/P9GA5RJD) and [Whiskeytown Lake](https://doi.org/10.5066/P9HEDYNT) data releases. The maps in the screenshots and the demo video are drawn from these surveys by GeoMeasure. USGS has not reviewed or endorsed this app.
 
 No licence has been chosen for the source code yet, so please ask before reusing it. Libraries keep their own licences. See [origins](ORIGIN.md).
