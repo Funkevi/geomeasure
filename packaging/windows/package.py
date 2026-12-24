@@ -13,7 +13,7 @@ def row(p,parent):return digest(p)+'  '+str(p.relative_to(parent))+'\n'
 if sys.argv[1]=='manifest':
     manifest.write_text(''.join(row(p,pkg) for p in sorted(files)),encoding='utf8')
 else:
-    archive=base/'GeoMeasure-0.2.0-portable.zip'
+    archive=base/'GeoMeasure-0.2.1-portable.zip'
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
         for p in files+[manifest]:z.write(p,p.relative_to(base))
     with zipfile.ZipFile(archive) as z:

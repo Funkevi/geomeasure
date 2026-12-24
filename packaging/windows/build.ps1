@@ -17,4 +17,4 @@ if($LASTEXITCODE){throw 'build'}
 if($LASTEXITCODE){throw 'setup'}
 & .local\envs\python\python.exe -B packaging/windows/package.py manifest
 if($LASTEXITCODE){throw 'Manifest'}
-"GeoMeasure 0.2.0 unsigned x64" | Tee-Object reports/build.txt
+"GeoMeasure 0.2.1 unsigned x64" | Set-Content reports/build.txt -Encoding ascii

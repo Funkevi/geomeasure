@@ -59,6 +59,8 @@ def launch(path):
     pref=safe('runtime/theme.txt')
     initial=pref.read_text().strip() if pref.exists() else 'System'
     page=Page(profile,app)
+    from scheme import follow_device_theme
+    follow_device_theme(app,page)
     script=QWebEngineScript()
     script.setInjectionPoint(QWebEngineScript.DocumentCreation)
     script.setWorldId(QWebEngineScript.MainWorld)
@@ -113,7 +115,7 @@ def run_desktop():
     from PySide6.QtCore import QProcess,QEventLoop,QLockFile,Qt
     app=QApplication(['GeoMeasure'])
     app.setQuitOnLastWindowClosed(False)
-    app.setStyleSheet('QProgressDialog,QMessageBox{background:#F2F7FF;color:#09254A} QLabel{color:#09254A} QPushButton{background:#1458C8;color:white;padding:10px;border:2px solid #1458C8;border-radius:6px} QPushButton:focus{border-color:#BA4800} QProgressBar{background:white;border:1px solid #39577B} QProgressBar::chunk{background:#1458C8}')
+    app.setStyleSheet('QProgressDialog,QMessageBox{background:#F2F7FF;color:#09254A} QLabel{color:#09254A} QPushButton{background:#BA4800;color:white;padding:10px;border:2px solid #BA4800;border-radius:6px} QPushButton:focus{border-color:#1458C8} QProgressBar{background:white;border:1px solid #39577B} QProgressBar::chunk{background:#1458C8}')
     lock=QLockFile(str(safe('runtime/desktop.lock')))
     test='--test' in sys.argv
     def error(msg):
@@ -150,7 +152,7 @@ def run_desktop():
     def colors(*args):
         mode=selector.currentText()
         dark=mode=='Dark' or (mode=='System' and app.styleHints().colorScheme()==Qt.ColorScheme.Dark)
-        bg,fg,button,ink,focus=('#071A33','#FFFFFF','#90C5FF','#071A33','#FF973D') if dark else ('#FFFFFF','#09254A','#1458C8','#FFFFFF','#BA4800')
+        bg,fg,button,ink,focus=('#071A33','#FFFFFF','#FF973D','#071A33','#90C5FF') if dark else ('#FFFFFF','#09254A','#BA4800','#FFFFFF','#1458C8')
         app.setStyleSheet(f'QDialog,QMessageBox,QLabel,QComboBox,QAbstractItemView{{background:{bg};color:{fg};font-size:14px}} QPushButton,QComboBox{{padding:9px;border-radius:6px;border:2px solid {button}}} QPushButton{{color:{ink};background:{button}}} QPushButton:focus,QComboBox:focus{{border-color:{focus}}} QProgressBar{{background:{bg};border:1px solid {fg}}} QProgressBar::chunk{{background:{button}}}')
     def choose(mode):
         colors()

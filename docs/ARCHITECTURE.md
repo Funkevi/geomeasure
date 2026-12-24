@@ -36,3 +36,5 @@ The current storage format is files. The types below describe the intended relat
 | manifest.json | id, input and output SHA-256, code and stage | Rehash on replay |
 
 A base_method TEXT value is inapplicable to an inter-survey difference. No pile inventory exists. Pending outputs require independent checkpoint IDs with signed XYZ residuals in metres, uncertainty components in m³ keyed by pair and reviewed polygon revisions keyed by toe ID and revision in EPSG:26910. Missing inputs are listed in [acceptance](acceptance.md).
+
+src/scheme.py passes a live Windows light or dark change to the open desktop page.

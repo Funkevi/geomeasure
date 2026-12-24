@@ -1,3 +1,9 @@
+# GeoMeasure 0.2.1 · 2026-12-25
+
+Built, installed and checked on this computer. See [release notes](docs/RELEASE.md) and the [checklist](docs/acceptance.md). Open work needs a clean Windows account or outside data, as listed there.
+
+## Earlier status
+
 # GeoMeasure · 0.1.1 local research pilot
 
 Revision 3 SHA-256 0E7B7D37B2697DAFBF0ABC2CCA1A16C082BF9329C47E177B8C5F3B7B6AEC2882. Working folder `D:\Chatgpt projects\TerraMetrics-AI`. Intended repository Funkevi/geomeasure. No push, public release or deployment.

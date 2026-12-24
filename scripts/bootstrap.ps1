@@ -7,7 +7,7 @@ function Resolve-ProjectPath([string]$name){
  foreach($part in ($name -split '[\\/]')){
  if($part -notmatch '^[\w. -]+$' -or $part -match '[ .]$|^(con|prn|aux|nul|com\d|lpt\d)(\.|$)'){throw 'Invalid path'}
  $p=Join-Path $p $part
- if([IO.Path]::Exists($p) -and ((Get-Item -Force -LiteralPath $p).Attributes -band 1024)){throw 'Link denied'}
+ if((Test-Path -LiteralPath $p) -and ((Get-Item -Force -LiteralPath $p).Attributes -band 1024)){throw 'Link denied'}
  }
  return $p
 }

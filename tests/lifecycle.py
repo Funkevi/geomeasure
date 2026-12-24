@@ -11,10 +11,11 @@ from pilot import ROOT, safe, sha, verify
 from PySide6.QtCore import QLockFile
 
 PAIR = "b418b4fedbd50d12"
-CURRENT = "18b114bef2c88e64a9656ac03812675f16ddd8c80314e9fb9c27408b29814fd4"
-PREVIOUS = "cc3e3ae1890b7f57f35d81b1c6c75954a1e422e09c2b2b745e61fda8b94d499b"
-SETUP = "0d17e21d48f1e2ec18e3ef687061df19fd959a63f3a89d22ad7f251193007df9"
 EXE = "TerraMetricsAI.exe"
+PREVIOUS = "18b114bef2c88e64a9656ac03812675f16ddd8c80314e9fb9c27408b29814fd4"  # published 0.2.0 launcher
+SUMS = {name.replace("\\", "/").split("/")[-1]: digest.lower() for digest, name in
+        (row.split(maxsplit=1) for row in safe("dist/windows/SHA256SUMS.txt").read_text().splitlines())}
+CURRENT, SETUP = SUMS[EXE], SUMS["TerraMetricsAI-Setup-x64.exe"]
 
 def check_digest(path, expected):
     if sha(path) != expected:
@@ -41,7 +42,7 @@ def main():
     if not ctypes.windll.kernel32.GlobalMemoryStatusEx(memory) or memory[2] < 1536 * 1024**2:
         raise RuntimeError("Available RAM is below 1.5 GiB")
     installed = safe("installed")
-    previous = safe(".local/state/preview-011/installed")
+    previous = safe(".local/state/installed-020")
     package = safe("dist/windows/TerraMetricsAI")
     setup = safe("dist/windows/TerraMetricsAI-Setup-x64.exe")
     check_digest(installed / EXE, CURRENT)
@@ -64,8 +65,8 @@ def main():
     lock.unlock()
     state = safe(".local/state/lifecycle-" + uuid.uuid4().hex)
     state.mkdir()
-    original = state / "original-020"
-    rollback = state / "rollback-011"
+    original = state / "original-021"
+    rollback = state / "rollback-020"
     # A same-volume move makes the manual removal reversible.
     installed.rename(original)
     try:
@@ -76,7 +77,7 @@ def main():
         rollback.rename(installed)
         check_digest(installed / EXE, PREVIOUS)
         run_binary(installed / EXE)
-        print("PASS 0.1.1 rollback launched from installed with real inputs", flush=True)
+        print("PASS 0.2.0 rollback launched from installed with real inputs", flush=True)
         installed.rename(rollback)
 
         # Copy a real package entry and truncate this test copy to exercise the checksum guard.
@@ -99,7 +100,7 @@ def main():
             digest, name = row.split("  ", 1)
             check_digest(safe("installed/" + name), digest.lower())
         run_binary(installed / EXE)
-        print("PASS reinstall verified every manifest file and launched 0.2.0", flush=True)
+        print("PASS reinstall verified every manifest file and launched 0.2.1", flush=True)
     finally:
         if installed.exists():
             installed.rename(state / "test-installation")
@@ -112,7 +113,7 @@ def main():
     assert all(review_contents(p) == records for p, records in notes.items())
     assert all((p.stat().st_size, p.stat().st_mtime_ns) == entry for p, entry in observations.items())
     verify(run)
-    print("PASS restored original 0.2.0 install, source inventory, review store, quarantine and run verified")
+    print("PASS restored original 0.2.1 install, source inventory, review store, quarantine and run verified")
     print("Local rehearsal artifacts:", state.relative_to(ROOT))
 
 if __name__ == "__main__":

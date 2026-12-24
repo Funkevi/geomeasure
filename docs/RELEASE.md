@@ -1,3 +1,17 @@
+# GeoMeasure 0.2.1 · local preview
+
+| File in dist/windows | SHA-256 |
+|---|---|
+| TerraMetricsAI/TerraMetricsAI.exe | DC6E5641A38D9D8F205D6B17EA822339CFF6B29CE39EFF9E11010A8775B036E5 |
+| TerraMetricsAI-Setup-x64.exe | D67DA477DC2889456F87C872CFA5E74A94AF242626F72010F21AC8CB77FB41E4 |
+| GeoMeasure-0.2.1-portable.zip | 6665A40E2F59BCF38B36C68CCD8BB3161855465F857C0773E222179BD4E5255F |
+
+Unsigned local build of 2026-12-25. On this computer setup filled an empty folder, refused an occupied one, and removing the program kept every run, review and setting. Going back to 0.2.0 and forward again worked. tests/lifecycle.py repeats these checks. A clean Windows account, signing and redistribution review are still open.
+
+The build scripts run in the PowerShell included with Windows. The interface keeps its blue, orange and white colours with new roles: blue header, white page, navy side panel and orange actions. An open window now follows a live Windows light or dark change.
+
+## Previous release notes
+
 # GeoMeasure 0.2.0 · local Windows preview
 
 Target repository is Funkevi/geomeasure. No remote release has been published. These unsigned files were built and checked locally. The installation is tied to this project's D: path. Keep the catalog and original ZIPs separate from the software.

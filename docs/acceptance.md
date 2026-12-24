@@ -32,8 +32,8 @@ Revision 3 • initial 0.1.1 checks retained below. The dated 0.2.0 follow-up su
 | G6.2 | Desktop theme and layout | packaging/windows/test.ps1 | Light, Dark, preserve section, save setting | Row 210 preserved, desktop writes preference, docs/images/results.png | verified |
 | G6.3 | Browser persistence | browser.py | Dark after reload, blocked storage fallback, current System | Four assertions passed, reports/browser.txt | verified |
 | G6.4 | Responsive view | src/app.py --test | No horizontal overflow | 360 px and 200% zoom, docs/images/mobile.png and zoom.png | verified |
-| G6.5 | Interaction matrix | Manual review | Live OS switch, desktop relaunch, keyboard, AA contrast, high DPI | Live OS, keyboard-only, 125/150% and contrast audit outstanding | pending |
-| G6.6 | Recovery matrix | Cancellation, missing files, competing instances | Preserve existing run | Controls implemented, no long-path, crash, blocked write, offline network isolation or concurrent-launch proof | pending |
+| G6.5 | Interaction matrix | Manual review | Live OS switch, desktop relaunch, keyboard, AA contrast, high DPI | 0.2.1 passed live system theme, relaunch, keyboard only, contrast in both themes and 125, 150 and 200% scale. tests/matrix.py, tests/scheme_check.py | verified |
+| G6.6 | Recovery matrix | Cancellation, missing files, competing instances | Preserve existing run | Crash and retry, locked and read-only storage, second launch, 281 character path and blocked network all kept the saved run. tests/resilience.py, tests/matrix.py | verified |
 | G6.7 | Theme during processing | Worker dialog | Switch without data loss | Selector exercised while processing in 0.2.0 | verified |
 | G7 | Windows binaries | packaging/windows/test.ps1 | Portable, setup and installed exit 0 | All three passed locally, reports/windows.txt | verified |
 | G7.1 | ZIP integrity | delivery.py | File hashes and source parity | 4911 entries, reports/delivery-020.txt | verified |
@@ -49,7 +49,7 @@ Revision 3 • initial 0.1.1 checks retained below. The dated 0.2.0 follow-up su
 | ID | Requirement | Test | Expected | Observed | Status |
 |---|---|---|---|---|---|
 | DOC-1 | Local links and screenshots | tests/proof.py | Targets resolve and no embedded text/EXIF | 47 references including heading anchors, eight PNGs, reports/proof-020.txt | verified |
-| DOC-2 | Diagrams | Mermaid rendering | README and architecture diagrams render | Source included, no local Mermaid renderer tested | pending |
+| DOC-2 | Diagrams | Mermaid rendering | README and architecture diagrams render | All diagrams rendered offline. tests/diagrams.py | verified |
 | DOC-3 | Fresh instructions | Clean Windows test | Setup, offline replay and removal | Existing workspace replay only | pending |
 
 ## 2026-12-22 · follow-up
@@ -82,4 +82,4 @@ Revision 3 • initial 0.1.1 checks retained below. The dated 0.2.0 follow-up su
 
 | G7.2c | Local removal and rollback | tests/lifecycle.py | Preserve survey, launch old release | Restored 0.1.1 launched with real inputs and saved run was preserved | verified |
 | G7.2d | Local damaged package and reinstall | tests/lifecycle.py | Refuse damaged package and install verified payload | Refused checksum failure, confirmed manifest and launched 0.2.0, original restored | verified |
-| G7.2e | Review history in full lifecycle | tests/lifecycle.py | Preserve logical schema and rows | Original byte assertion failed. A direct copy check reproduced SQLite metadata change without logical change. Updated full rehearsal pending. | pending |
+| G7.2e | Review history in full lifecycle | tests/lifecycle.py | Preserve logical schema and rows | 0.2.1 rehearsal kept the review schema and rows through removal, 0.2.0 rollback, damaged package and reinstall | verified |

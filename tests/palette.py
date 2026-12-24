@@ -8,14 +8,15 @@ def ratio(a,b):
     x,y=sorted((light(a),light(b)))
     return (y+.05)/(x+.05)
 html=safe('web/index.html').read_text(encoding='utf8')
-for mode,line in zip(['Light','Dark'],[s for s in html.splitlines() if s.startswith(':root')]):
+for mode,line in zip(['Light','Dark','Side panel'],[s for s in html.splitlines() if s.startswith((':root{',':root[data-theme=Dark]{','aside{'))]):
     t=dict(re.findall(r'--([\w-]+):(#[0-9A-Fa-f]{6})',line))
+    t.setdefault('bg',t['surface'])
     values={}
     for a,b in [('text','bg'),('muted','surface'),('text','ctrl'),('err','warning'),('focus','surface'),('edge','ctrl'),('cut','surface'),('fill','surface')]:
         values[a]=ratio(t[a],t[b])
         assert values[a]>=(3 if a in ('focus','edge') else 4.5),(mode,a,b,values[a])
-    values['button']=ratio('#FFFFFF','#1458C8') if mode=='Light' else ratio('#071A33','#90C5FF')
-    values['headerFocus']=ratio('#FF973D','#071A33')
+    values['button']=min(ratio(t['on'],t['accent']),ratio(t['onpick'],t['pick']))
+    values['headerFocus']=ratio('#FFFFFF','#1458C8')
     assert values['button']>=4.5 and values['headerFocus']>=3
     print(mode,{k:round(v,2) for k,v in values.items()})
 run=safe('runs/b418b4fedbd50d12')

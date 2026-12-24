@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using System.Security.Cryptography;
 using System.Reflection;
 [assembly:AssemblyTitle("GeoMeasure")]
-[assembly:AssemblyVersion("0.2.0.0")]
+[assembly:AssemblyVersion("0.2.1.0")]
 class Entry {
  const string root=@"D:\Chatgpt projects\TerraMetrics-AI";
  static string Check(string s){

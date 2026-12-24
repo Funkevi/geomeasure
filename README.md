@@ -4,7 +4,7 @@ Compare two surveys near Oso, Washington to see where the visible surface rose o
 
 ![GeoMeasure showing the Oso elevation difference and a linked cross-section](docs/images/overview.png)
 
-**Windows x64 research preview · 0.2.0**  [Illustrated guide](docs/HOW_TO_USE.md) · [Validation](docs/VALIDATION.md) · [Local release notes](docs/RELEASE.md)
+**Windows x64 research preview · 0.2.1**  [Illustrated guide](docs/HOW_TO_USE.md) · [Validation](docs/VALIDATION.md) · [Local release notes](docs/RELEASE.md)
 
 ## Five-minute walkthrough
 

@@ -4,17 +4,17 @@ import subprocess,ctypes
 from PySide6.QtCore import QLockFile
 def smoke():
     base=safe('dist/windows')
-    archive=base/'GeoMeasure-0.2.0-portable.zip'
-    if sha(archive)!='91d31baa3cad8e955f7f344d542f5eebad883042ecb51a7f50475562a96f5755':raise ValueError('unreviewed archive')
+    archive=base/'GeoMeasure-0.2.1-portable.zip'
+    if sha(archive).upper()+'  '+archive.name not in (base/'SHA256SUMS.txt').read_text():raise ValueError('unreviewed archive')
     if shutil.disk_usage(ROOT).free<3*1024**3:raise RuntimeError('disk')
     mem=(ctypes.c_ulonglong*8)();mem[0]=64
     ctypes.windll.kernel32.GlobalMemoryStatusEx(mem)
     if mem[2]<1600*1024**2:raise RuntimeError('low memory')
-    dest=safe('.local/state/GeoMeasure test \u0394 020')
+    dest=safe('.local/state/GeoMeasure test \u0394 021')
     if dest.exists():raise FileExistsError('Retain prior extracted edition. Use a fresh target for a new release.')
     with zipfile.ZipFile(archive) as z:
         entries=z.infolist()
-        if len(entries)!=4911 or len({e.filename.casefold() for e in entries})!=len(entries):raise ValueError('entry count')
+        if len(entries)!=4912 or len({e.filename.casefold() for e in entries})!=len(entries):raise ValueError('entry count')
         if sum(e.file_size for e in entries)>700000000:raise ValueError('expansion')
         for e in entries:
             path=Path(e.filename)
@@ -25,7 +25,7 @@ def smoke():
             out.parent.mkdir(parents=True,exist_ok=True)
             if out.parent.resolve()!=out.parent:raise ValueError('link')
             with z.open(e) as src,out.open('xb') as dst:shutil.copyfileobj(src,dst)
-    print('Extracted 4911 files with CRC checks',flush=True)
+    print('Extracted 4912 files with CRC checks',flush=True)
     exe=dest/'TerraMetricsAI/TerraMetricsAI.exe'
     if sha(exe)!=sha(safe('installed/TerraMetricsAI.exe')):raise ValueError('executable mismatch')
     env=os.environ.copy()
