@@ -1,8 +1,8 @@
 # GeoMeasure demo
 
-[![Play the GeoMeasure demo video](poster.jpg)](geomeasure-demo.mp4)
+![Animated preview of GeoMeasure running on three datasets, at double speed](preview.gif)
 
-**[Watch the video](geomeasure-demo.mp4)** (5:00, no sound) · [Back to the project](../README.md)
+**[Download the full video](https://github.com/Funkevi/geomeasure/raw/main/demo/geomeasure-demo.mp4)** (mp4, 5:00, 11 MB, no sound) · [Back to the project](../README.md)
 
 ## What was run
 

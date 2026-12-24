@@ -13,9 +13,9 @@ Compare two elevation surveys to see where the ground surface rose or fell, and 
 
 ## Demo
 
-[![Play the GeoMeasure demo video](demo/poster.jpg)](demo/geomeasure-demo.mp4)
+![Animated preview of GeoMeasure running on three datasets, at double speed](demo/preview.gif)
 
-**[Watch the video](demo/geomeasure-demo.mp4)** (5:00, no sound) or see [all 17 screenshots](demo/README.md).
+**[Download the full video](https://github.com/Funkevi/geomeasure/raw/main/demo/geomeasure-demo.mp4)** (mp4, 5:00, 11 MB, no sound) or see [all 17 screenshots](demo/README.md).
 
 | Place | Data | Cut | Fill | Net |
 |---|---|---:|---:|---:|
