@@ -1,0 +1,3 @@
+# Model status
+
+The calculator is deterministic. No network, model, pretrained weights or inference service is needed for a saved run. The Oso visible surfaces are derived observations. No ML train, calibration or test split was created. Multispectral scar training needs separately verified Landslide4Sense imagery, masks and band definitions. Stockpile reconstruction needs authorized calibrated images, surveyed scale, independent control and check points, a measured base and observed toes. Neither experiment can use this grid pair as its labels. No mass, stockpile, forecast or field priority is issued.

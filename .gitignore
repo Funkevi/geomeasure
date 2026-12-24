@@ -1,0 +1,16 @@
+.local/
+data/
+runtime/
+installed/
+dist/
+runs/
+*.env
+*.log
+__pycache__/
+models/
+reports/
+MASTER_PROMPT.md
+GITHUB_RELEASE.md
+UI_REQUIREMENTS.md
+.env*
+*.partial

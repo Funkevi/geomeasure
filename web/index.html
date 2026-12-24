@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>GeoMeasure</title>
+<script>
+const root=document.documentElement,os=matchMedia('(prefers-color-scheme:dark)'),pref='stratatally.oso.theme'
+let mode=window.desktopMode||'System'
+if(!window.desktopMode)try{mode=localStorage.getItem(pref)||mode}catch{}
+function apply(m,save=false){
+mode=['Light','Dark','System'].includes(m)?m:'System'
+root.dataset.theme=mode==='System'?(os.matches?'Dark':'Light'):mode
+if(save){
+if(window.desktopMode)console.info('stratatally-theme-'+mode)
+else try{localStorage.setItem(pref,mode)}catch{document.getElementById('notice').textContent='Theme lasts for this session'}
+}
+}
+apply(mode);os.addEventListener('change',()=>{if(mode==='System')apply(mode)})
+</script><style>
+*{box-sizing:border-box}body{margin:0;background:#F2F7FF;color:#09254A;font:15px 'Segoe UI',sans-serif}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#071A33;color:white;padding:17px 5%}b{font-size:21px;letter-spacing:-.6px}small,label{font-size:12px;font-weight:600;letter-spacing:.9px;text-transform:uppercase}main{max-width:1250px;margin:auto;padding:22px 4%}h1{font-size:30px;margin:4px 0 9px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.5;margin:10px 0}section,aside{background:white;padding:20px;border:1px solid #6985A7;border-radius:14px}article{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}button,a{background:#E2EEFF;color:#09254A;padding:9px 13px;border:none;border-radius:7px;font:600 14px 'Segoe UI';cursor:pointer;text-decoration:none}button[aria-pressed=true],a{background:#1458C8;color:white}button:hover,a:hover{outline:2px solid #BA4800}#frame{position:relative;margin:14px auto 8px;width:min(100%,440px);background:#071A33}img{display:block;width:100%}#row{position:absolute;width:100%;border-top:2px dashed #071A33;box-shadow:0 1px white;pointer-events:none}#north{position:absolute;top:10px;right:10px;background:white;padding:5px}#key{height:9px;margin:8px 0;background:linear-gradient(90deg,#BA4800,#FFFFFF,#1458C8)}.warn{background:#FFF0E4;color:#9F3900;padding:12px;border-radius:8px;font-size:14px}aside .line{padding:10px 0;border-bottom:1px solid #6985A7}canvas,input{width:100%}canvas{height:105px}input{accent-color:#1458C8}details{margin-top:14px;line-height:1.6}summary{font-weight:600;cursor:pointer}footer{font-size:13px;margin:14px 0}dialog{max-width:min(520px,95%);color:inherit;border:0;border-radius:14px;padding:28px}dialog::backdrop{background:#071A33CC}@media(max-width:790px){article{display:block}aside{margin-top:12px}}
+:root{--bg:#F2F7FF;--surface:#FFFFFF;--text:#09254A;--muted:#39577B;--edge:#6985A7;--focus:#BA4800;--ctrl:#E2EEFF;--accent:#1458C8;--warning:#FFF0E4;--err:#9F3900;--cut:#AD4000;--fill:#1458C8;--axis:#39577B;--map:#071A33;--tip:#09254A;color-scheme:light}
+:root[data-theme=Dark]{--bg:#071A33;--surface:#102B50;--text:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#FF973D;--ctrl:#193E69;--accent:#1458C8;--warning:#492308;--err:#FFAB67;--cut:#FF973D;--fill:#90C5FF;--axis:#BCD7FF;--tip:#071A33;color-scheme:dark}
+body{background:var(--bg);color:var(--text)}header{background:#071A33;padding:12px 4%}header b{display:flex;align-items:center;gap:10px}header label{display:flex;align-items:center;gap:9px}header small{color:#BCD7FF}
+button,a,select{min-height:44px;display:inline-flex;align-items:center;background:var(--ctrl);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;font:600 14px 'Segoe UI'}
+button[aria-pressed=true],a,.primary{background:var(--accent);color:white}section,aside,dialog{background:var(--surface);color:var(--text);border-color:var(--edge)}aside .line{border-color:var(--edge)}small,footer{color:var(--muted)}.warn{background:var(--warning);color:var(--err)}#north{background:var(--tip);color:white}#frame{background:var(--map);cursor:crosshair}#key{border:1px solid var(--axis)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}header :focus-visible{outline-color:#FF973D}input{height:32px;accent-color:var(--fill)}.line b{font-variant-numeric:tabular-nums}#dates{font-weight:600}#plot{border-bottom:1px solid var(--axis)}@media(max-width:620px){header small{display:none}header{gap:8px}article{margin-top:10px}section,aside{padding:13px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{justify-content:center}h1{font-size:25px}body{overflow-wrap:anywhere}#legend{font-size:12px}header b{width:100%;font-size:19px}}
+:root[data-theme=Dark] :is(button[aria-pressed=true],a,.primary){background:#90C5FF;color:#071A33}
+:is(button,a):hover{outline:2px solid var(--focus);outline-offset:2px}
+header :is(button,select):hover{outline-color:#FF973D}
+#slider{height:44px;margin:0}#notice:empty{display:none}
+textarea,#author{display:block;font:inherit;padding:10px;border-radius:7px;margin:6px 0 12px;background:var(--bg);color:var(--text);width:100%;border:1px solid var(--edge)}
+#historyList{max-height:170px;overflow:auto;overflow-wrap:anywhere}
+#notesDialog{width:min(520px,96%)}button:disabled{opacity:.65;cursor:default}
+#key{height:12px}#north{border:1px solid white}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header :is(button,select):focus-visible{outline-color:#FF973D}
+*{scrollbar-color:var(--fill) var(--bg)}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--fill);border:3px solid var(--bg);border-radius:8px}
+#slider{appearance:none;background:transparent}#slider::-webkit-slider-runnable-track{height:6px;background:var(--axis);border-radius:4px}
+#slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;background:var(--fill);border:2px solid var(--surface);border-radius:50%;margin-top:-7px}
+#historyList{max-height:160px;overflow:auto}
+</style>
+<header><b><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M1 12 13 3 22 10 32 6V12L22 16 13 9 1 18" fill="#90C5FF"/><path d="M1 21 13 12 22 19 32 15V21L22 25 13 18 1 27" fill="#FF973D"/></svg> GeoMeasure</b><small>Survey review &nbsp; / &nbsp; Local pilot</small><label>Theme <select id=theme><option>System</option><option>Light</option><option>Dark</option></select></label><span id=notice role=status></span><button onclick="help.showModal()">Help</button></header>
+<main><div class=line><div><small>SR 530 &nbsp; / &nbsp; Oso, Washington</small><h1>Surface change</h1><span id=dates></span></div><nav><button onclick="showNotes()">Section notes</button><button onclick="inputs.showModal()">Survey details ↗</button></nav></div>
+<article><section><nav id=layers></nav><div id=frame><img id=map alt="Oso survey raster, north up"><span id=north>↑ N</span><div id=row></div></div>
+<div id=key></div><div class=line id=legend></div><footer>256 m across · EPSG:26910 · Navy indicates missing data</footer>
+</section><aside><small>01 &nbsp; / &nbsp; Raw volume budget</small><div id=values></div><p id=quality></p>
+<p class=warn>Review required. No registration correction applied. Water and vegetation are unmasked. No independent uncertainty interval. Post-event change only.</p>
+<h2>02 &nbsp; / &nbsp; East–west section</h2><div id=sectionText></div><canvas width=720 height=210 id=plot></canvas>
+<input type=range min=0 max=511 value=256 aria-label="Section row" id=slider>
+<div class=line><span style="color:var(--cut)">┄ Earlier</span><span style="color:var(--fill)">━ Later</span><button class=primary onclick="prepareSection();report.showModal()">Export report</button></div>
+</aside></article><footer>USGS · 10.5066/F7T72FPK &nbsp; / &nbsp; <span id=run></span></footer></main>
+<dialog id=notesDialog aria-labelledby=noteTitle><h2 id=noteTitle>Section notes</h2>
+<p id=noteRow></p><label>Reviewer<input id=author maxlength=60 autocomplete=off></label>
+<label>Observation<textarea id=note maxlength=600 rows=3></textarea></label>
+<div class=line><button class=primary onclick="writeNote('save')">Save note</button><button id=revert onclick="writeNote('undo')">Undo last</button><button onclick="notesDialog.close()">Close</button></div>
+<p id=noteStatus role=status></p><div id=historyList></div></dialog>
+<dialog id=inputs><h2>Survey details</h2><p id=metadata></p><p>Both surveys are visible surfaces from aerial photography. Elevations use metres above NAVD88 (GEOID12A). Horizontal coordinates use NAD83 / UTM zone 10N.</p><p>July 1 failed the elevation scale check. November 10 lacks an explicit vertical datum.</p><button onclick="inputs.close()">Close</button></dialog>
+<dialog id=report><h2>Export report</h2><p id=review></p><p>Raw estimates only. Retain the survey ID with the CSV. The saved run also contains GeoTIFFs and a section at row 256.</p><a id=csv download="volume_budget.csv">Save CSV</a> <a id=profileFile download="section.csv">Save section</a> <button onclick="report.close()">Close</button></dialog>
+<dialog id=help><h2>GeoMeasure help</h2><p>This Oso sample requires the verified USGS ZIPs in data/raw. Missing or incompatible elevations block measurement. Restore the original archives and rerun the pilot. Section notes stores observations locally without changing survey values. Undo last records a reversal. Open Survey details to check the dates and vertical reference. Switch layers to compare the surfaces. Move the slider to inspect a section, then use Export report for the raw budget. Fill minus cut gives net change.</p><p>See docs/HOW_TO_USE.md for the offline workflow. No stockpile, mass or original slide volume is available.</p><button onclick="help.close()">Close</button></dialog>
+<script>
+theme.value=mode;theme.onchange=()=>{apply(theme.value,true);section()};os.addEventListener('change',()=>section())
+frame.onclick=e=>{slider.value=Math.min(511,Math.floor((e.clientY-frame.getBoundingClientRect().top)*512/frame.clientHeight));section()}
+const data=PAYLOAD,s=data.summary,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+dates.textContent=s.dates.join('   →   ')+'   ·   0.5 m grid · NAVD88 matched · metres'
+metadata.textContent=dates.textContent+' · USGS SR 530'
+run.textContent='Survey pair '+s.id
+for(let name of ['cut','fill','net','gross'])values.innerHTML+='<div class=line><span>'+name.toUpperCase()+'</span><b>'+(name==='net'&&s.net_m3>0?'+':'')+fmt(s[name+'_m3'])+' m³</b></div>'
+quality.textContent=fmt(s.valid_area_m2)+' m² valid · '+fmt(s.excluded_area_m2)+' m² excluded'
+review.textContent=dates.textContent+' · Net '+fmt(s.net_m3)+' m³ · '+quality.textContent
+csv.href='data:text/csv;charset=utf-8,'+encodeURIComponent(data.csv)
+let names=['Change','Earlier','Later','Coverage']
+names.forEach((name,i)=>{let btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{
+map.src='data:image/png;base64,'+data.maps[i];[...layers.children].forEach(b=>b.setAttribute('aria-pressed',b===btn))
+key.hidden=i===3;legend.innerHTML=(i===0?['≤ −2 m cut','0','≥ +2 m fill']:i===3?['Navy · excluded','Blue · valid']:data.range.map(x=>x+' m')).map(x=>'<span>'+x+'</span>').join('')
+};layers.append(btn)})
+layers.children[0].click()
+function section(){
+let r=+slider.value;row.style.top=(r+.5)/5.12+'%'
+let ctx=plot.getContext('2d'),lines=data.lines.map(a=>a[r]),v=lines.flat().filter(x=>x!==null)
+ctx.clearRect(0,0,720,210);let lo=Math.min(...v),hi=Math.max(...v)
+sectionText.textContent='Row '+r+' · '+(v.length?fmt(lo)+'–'+fmt(hi)+' m':'No data')
+lines.forEach((line,k)=>{ctx.setLineDash(k?[]:[10,6]);ctx.strokeStyle=getComputedStyle(root).getPropertyValue(k?'--fill':'--cut');ctx.lineWidth=3;ctx.beginPath();let start=true;line.forEach((h,x)=>{if(h===null){start=true;return}ctx[start?'moveTo':'lineTo'](x*720/512,200-190*(h-lo)/(hi-lo||1));start=false});ctx.stroke()})
+}
+const reviewKey='geomeasure.notes.'+s.id
+let entries=[],busy=false
+function showNotes(){
+    notesDialog.showModal()
+    noteRow.textContent='Row '+slider.value+' | '+(window.desktopMode?'Local desktop history':'This browser only')+' | Raw elevations unchanged'
+    if(window.desktopMode)console.info('gm-read')
+    else try{receiveNotes({rows:JSON.parse(localStorage.getItem(reviewKey)||'[]')})}catch{noteStatus.textContent='Storage unavailable. Copy your note before closing.'}
+}
+function receiveNotes(result){
+    busy=false
+    noteStatus.textContent=result.error||'Latest revisions first. Undo keeps the earlier entry.'
+    if(!result.rows)return
+    entries=result.rows
+    revert.disabled=!entries.length||entries[0].action==='undo'
+    historyList.replaceChildren()
+    for(const item of entries.slice(0,50)){
+        let p=document.createElement('p')
+        p.textContent='#'+item.rev+' | Row '+item.section+' | '+item.author+' | '+item.stamp+' UTC | '+item.note
+        historyList.append(p)
+    }
+    if(result.saved)noteStatus.textContent='Saved locally. Earlier revisions are preserved.';if(result.saved)note.value=''
+}
+async function writeNote(action){
+    if(busy)return
+    const edit={rev:entries[0]?.rev||0,section:+slider.value,author:author.value.trim(),note:note.value.trim(),action}
+    if(!edit.author||(!edit.note&&action==='save')){noteStatus.textContent='Enter a reviewer and an observation before saving.';return}
+    busy=true
+    if(window.desktopMode){console.info('gm-write '+JSON.stringify(edit));return}
+    try{
+        await navigator.locks.request(reviewKey,()=>{
+            const list=JSON.parse(localStorage.getItem(reviewKey)||'[]')
+            if((list[0]?.rev||0)!==edit.rev){receiveNotes({rows:list,error:'Newer revision found. Check history and retry.'});return}
+            if(action==='undo'){edit.note='Undo revision '+edit.rev;edit.section=list[0].section}
+            edit.stamp=new Date().toISOString().slice(0,19);edit.rev++;list.unshift(edit)
+            localStorage.setItem(reviewKey,JSON.stringify(list));receiveNotes({rows:list,saved:true})
+        })
+    }catch{receiveNotes({error:'Storage or locking unavailable. Copy this note before closing.'})}
+}
+function prepareSection(){
+    const r=+slider.value
+    const text=['survey_pair_id,row,x_m,y_m,earlier_m,later_m,change_m']
+    for(let i=0;i<512;i++){
+        let a=data.lines[0][r][i],b=data.lines[1][r][i]
+        text.push([s.id,r,585528+.5*i+.25,5348307-.5*r-.25,a,b,a===null||b===null?'':b-a].join(','))
+    }
+    profileFile.href='data:text/csv;charset=utf-8,'+encodeURIComponent(text.join('\n')+'\n')
+    profileFile.download='section-'+r+'.csv'
+    review.textContent=dates.textContent+' | Net '+fmt(s.net_m3)+' m³ | '+quality.textContent+' | Selected row '+r
+}
+slider.oninput=section;section();window.ready=true
+</script></html>
+
