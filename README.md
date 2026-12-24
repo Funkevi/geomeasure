@@ -10,7 +10,7 @@ Compare two surveys near Oso, Washington to see where the visible surface rose o
 
 For example, check whether the surface rose near the channel between November and December. The displayed budget covers the whole sample square, even when you move the profile. [Read the result](#what-the-numbers-mean) or [troubleshoot a problem](#troubleshooting).
 
-There is no public download. In PowerShell, from the prepared project folder, run `./installed/TerraMetricsAI.exe`. The local installer needs the adjacent application folder. The portable ZIP contains that folder and still requires the original survey ZIPs.
+There is no public download. This repository holds the source code and documentation. The app packages and source data are not included. In PowerShell, from the prepared project folder, run `./installed/TerraMetricsAI.exe`. The local installer needs the adjacent application folder. The portable ZIP contains that folder and still requires the original survey ZIPs.
 
 1. From the prepared project, open `installed\TerraMetricsAI.exe`. For the portable edition, open `dist\windows\TerraMetricsAI\TerraMetricsAI.exe`. The Windows filenames retain the internal TerraMetricsAI identifier.
 2. Choose **Survey details**. Verify November 1 → December 1, 2014, metres and NAVD88. These are two post-event visible surfaces from the [USGS SR 530 release](https://doi.org/10.5066/F7T72FPK).
@@ -63,7 +63,7 @@ flowchart LR
   E --> F[Windows desktop]
 ```
 
-The application uses a deterministic CPU calculation. There are no pretrained weights, model downloads, training jobs or hosted APIs. Keep generated HTML files private because they contain elevations. No cloud deployment or GitHub publication is included.
+The application uses a deterministic CPU calculation. There are no pretrained weights, model downloads, training jobs or hosted APIs. Keep generated HTML files private because they contain elevations. No cloud deployment is included.
 
 [Architecture](docs/ARCHITECTURE.md) · [Data and terms](docs/DATA.md) · [Model status](docs/MODEL.md) · [Provenance and licensing](ORIGIN.md) · [Acceptance ledger](docs/acceptance.md)
 
